@@ -1,0 +1,88 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/ictd-common",
+    "crates/ictd-db",
+    "crates/ictd-net",
+    "crates/ictd-dhcp",
+    "crates/ictd-tftp",
+    "crates/ictd-boot",
+    "crates/ictd-storage",
+    "crates/ictd-iscsi",
+    "crates/ictd-winapi",
+    "crates/ictd-provision",
+    "crates/ictd-core",
+    "crates/ictd-api",
+    "crates/ictd-server",
+    "crates/ictd-console",
+    "crates/ictd-agent",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+
+[workspace.dependencies]
+anyhow = "1"
+thiserror = "2"
+tokio = { version = "1", features = ["full"] }
+axum = "0.8"
+tower = "0.5"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+toml = "0.8"
+rusqlite = { version = "0.32", features = ["bundled"] }
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter", "fmt"] }
+tracing-appender = "0.2"
+parking_lot = "0.12"
+socket2 = { version = "0.5", features = ["all"] }
+clap = { version = "4", features = ["derive"] }
+chrono = { version = "0.4", features = ["serde"] }
+rand = "0.8"
+hex = "0.4"
+crc32c = "0.6"
+sha2 = "0.10"
+uuid = { version = "1", features = ["v4", "serde"] }
+md5 = "0.7"
+windows-service = "0.7"
+ureq = { version = "2", features = ["json"] }
+eframe = { version = "0.31", default-features = false, features = ["default_fonts", "glow"] }
+egui = "0.31"
+egui_extras = "0.31"
+proptest = "1"
+tempfile = "3"
+windows = { version = "0.58", features = [
+    "Win32_Foundation",
+    "Win32_Storage_Vhd",
+    "Win32_Storage_FileSystem",
+    "Win32_System_Registry",
+    "Win32_System_Ioctl",
+    "Win32_System_IO",
+    "Win32_System_Memory",
+    "Win32_System_Threading",
+    "Win32_NetworkManagement_IpHelper",
+    "Win32_NetworkManagement_Ndis",
+    "Win32_Networking_WinSock",
+    "Win32_System_Services",
+    "Win32_Security",
+    "Win32_Security_Authorization",
+    "Win32_System_Shutdown",
+    "Win32_System_RemoteDesktop",
+    "Win32_UI_Shell",
+    "Win32_UI_WindowsAndMessaging",
+] }
+
+ictd-common = { path = "crates/ictd-common" }
+ictd-db = { path = "crates/ictd-db" }
+ictd-net = { path = "crates/ictd-net" }
+ictd-dhcp = { path = "crates/ictd-dhcp" }
+ictd-tftp = { path = "crates/ictd-tftp" }
+ictd-boot = { path = "crates/ictd-boot" }
+ictd-storage = { path = "crates/ictd-storage" }
+ictd-iscsi = { path = "crates/ictd-iscsi" }
+ictd-winapi = { path = "crates/ictd-winapi" }
+ictd-provision = { path = "crates/ictd-provision" }
+ictd-core = { path = "crates/ictd-core" }
+ictd-api = { path = "crates/ictd-api" }

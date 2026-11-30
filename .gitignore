@@ -1,0 +1,13 @@
+/target/
+*.vhdx
+*.vhd
+*.wb
+*.wbj
+*.wbm
+*.sqlite3
+*.sqlite3-wal
+*.sqlite3-shm
+/data/
+/tmp/
+assets/ipxe/*.kpxe
+assets/ipxe/*.efi
