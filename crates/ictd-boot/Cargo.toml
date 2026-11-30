@@ -1,0 +1,23 @@
+[package]
+name = "ictd-boot"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+thiserror.workspace = true
+axum.workspace = true
+tokio.workspace = true
+parking_lot.workspace = true
+tracing.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+ictd-common.workspace = true
+ictd-core.workspace = true
+ictd-db.workspace = true
+
+[dev-dependencies]
+tower = { workspace = true, features = ["util"] }
+http-body-util = "0.1"
+ictd-storage.workspace = true
+tempfile.workspace = true

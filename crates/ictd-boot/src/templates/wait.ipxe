@@ -1,0 +1,4 @@
+#!ipxe
+echo Preparing {{name}} ... ({{progress}})
+sleep 2
+chain --autofree http://{{server}}:{{port}}/wait.ipxe?mac={{mac}}&ip={{ip}}&platform={{platform}}

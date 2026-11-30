@@ -1,0 +1,12 @@
+#!ipxe
+echo INSTALL MODE for image {{image}}. The iSCSI disk will stay attached.
+echo Make sure the Windows USB installer is the NEXT boot device.
+set initiator-iqn {{initiator_iqn}}
+set keep-san 1
+sanhook --drive 0x80 iscsi:{{server}}::3260:0:{{target_iqn}} || goto fail
+prompt --timeout 10000 Press any key or wait 10s to continue to the next boot device...
+exit
+:fail
+echo sanhook failed
+sleep 10
+reboot

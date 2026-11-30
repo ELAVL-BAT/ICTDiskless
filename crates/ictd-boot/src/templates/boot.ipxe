@@ -1,0 +1,10 @@
+#!ipxe
+echo Booting {{name}}  |  image {{image}} v{{version}}  |  mode {{mode}}
+set initiator-iqn {{initiator_iqn}}
+set san-filename
+set keep-san 1
+sanboot iscsi:{{server}}::3260:0:{{target_iqn}} || goto fail
+:fail
+echo SAN boot failed. Rebooting in 10 seconds...
+sleep 10
+reboot

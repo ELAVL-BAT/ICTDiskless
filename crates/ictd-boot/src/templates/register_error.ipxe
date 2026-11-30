@@ -1,0 +1,5 @@
+#!ipxe
+echo
+echo ERROR: {{reason}}
+echo
+chain --autofree http://{{server}}:{{port}}/boot.ipxe?mac={{mac}}&ip={{ip}}&platform={{platform}}

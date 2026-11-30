@@ -1,0 +1,5 @@
+#!ipxe
+echo This computer ({{mac}}) is not allowed to boot from ICTDiskless.
+echo Ask the lab administrator.
+prompt --timeout 30000 Booting from local disk in 30s...
+exit

@@ -1,0 +1,6 @@
+#!ipxe
+echo
+echo ERROR: {{reason}}
+echo Retrying in {{delay_secs}} seconds...
+sleep {{delay_secs}}
+chain --autofree http://{{server}}:{{port}}/boot.ipxe?mac={{mac}}&ip={{ip}}&platform={{platform}}

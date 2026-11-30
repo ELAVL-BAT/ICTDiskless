@@ -1,0 +1,20 @@
+#!ipxe
+:ask
+clear pcname
+clear confirm
+echo
+echo ==============================================
+echo   ICTDiskless - New computer detected
+echo   MAC : {{mac}}     IP : {{ip}}
+echo ==============================================
+echo Allowed: letters, digits, hyphen. Max 15 chars. Example: LAB1-PC01
+echo -n Enter PC name: 
+read pcname
+isset ${pcname} || goto ask
+echo -n Save name ${pcname}? Type Y to confirm (or N to retype): 
+read confirm
+iseq ${confirm} y && goto save ||
+iseq ${confirm} Y && goto save ||
+goto ask
+:save
+chain --autofree http://{{server}}:{{port}}/register.ipxe?mac={{mac}}&ip={{ip}}&platform={{platform}}&name=${pcname:uristring} || goto ask
