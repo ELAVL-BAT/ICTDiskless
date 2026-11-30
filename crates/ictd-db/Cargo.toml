@@ -1,0 +1,15 @@
+[package]
+name = "ictd-db"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+thiserror.workspace = true
+rusqlite.workspace = true
+parking_lot.workspace = true
+chrono.workspace = true
+ictd-common.workspace = true
+
+[dev-dependencies]
+tempfile.workspace = true
