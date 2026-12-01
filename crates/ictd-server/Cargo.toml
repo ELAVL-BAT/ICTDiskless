@@ -1,0 +1,30 @@
+[package]
+name = "ictd-server"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+anyhow.workspace = true
+clap.workspace = true
+tokio.workspace = true
+axum.workspace = true
+tracing.workspace = true
+parking_lot.workspace = true
+windows-service.workspace = true
+hex.workspace = true
+ictd-common.workspace = true
+ictd-db.workspace = true
+ictd-net.workspace = true
+ictd-dhcp.workspace = true
+ictd-tftp.workspace = true
+ictd-boot.workspace = true
+ictd-storage.workspace = true
+ictd-iscsi.workspace = true
+ictd-core.workspace = true
+ictd-api.workspace = true
+ictd-winapi.workspace = true
+
+[dev-dependencies]
+tempfile.workspace = true
+sha2.workspace = true
