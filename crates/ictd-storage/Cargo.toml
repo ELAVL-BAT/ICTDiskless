@@ -1,0 +1,20 @@
+[package]
+name = "ictd-storage"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+thiserror.workspace = true
+crc32c.workspace = true
+sha2.workspace = true
+uuid.workspace = true
+parking_lot.workspace = true
+chrono.workspace = true
+tracing.workspace = true
+ictd-common.workspace = true
+ictd-winapi.workspace = true
+
+[dev-dependencies]
+proptest.workspace = true
+tempfile.workspace = true
