@@ -1,0 +1,25 @@
+[package]
+name = "ictd-core"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+thiserror.workspace = true
+tokio.workspace = true
+parking_lot.workspace = true
+tracing.workspace = true
+chrono.workspace = true
+rand.workspace = true
+hex.workspace = true
+sha2.workspace = true
+serde.workspace = true
+ictd-common.workspace = true
+ictd-db.workspace = true
+ictd-storage.workspace = true
+ictd-iscsi.workspace = true
+ictd-provision.workspace = true
+ictd-winapi.workspace = true
+
+[dev-dependencies]
+tempfile.workspace = true

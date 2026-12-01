@@ -1,0 +1,17 @@
+[package]
+name = "ictd-provision"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+thiserror.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+parking_lot.workspace = true
+tracing.workspace = true
+ictd-common.workspace = true
+ictd-winapi.workspace = true
+
+[dev-dependencies]
+tempfile.workspace = true
