@@ -41,9 +41,12 @@ Source: "{#SourceRoot}\target\release\ictd-console.exe"; DestDir: "{app}"; Flags
 Source: "{#SourceRoot}\target\release\ictd-agent.exe"; DestDir: "{app}"; Flags: ignoreversion
 Source: "{#SourceRoot}\assets\ipxe\*"; DestDir: "{app}\assets\ipxe"; Flags: ignoreversion recursesubdirs createallsubdirs skipifsourcedoesntexist
 Source: "{#SourceRoot}\tools\image-prep\ictd-prep.ps1"; DestDir: "{app}\tools\image-prep"; Flags: ignoreversion
+Source: "{#SourceRoot}\docs\user-guide.md"; DestDir: "{app}\docs"; Flags: ignoreversion
+Source: "{#SourceRoot}\LICENSE"; DestDir: "{app}"; Flags: ignoreversion skipifsourcedoesntexist
 
 [Icons]
 Name: "{group}\ICTDiskless Console"; Filename: "{app}\ictd-console.exe"
+Name: "{group}\ICTDiskless User Guide"; Filename: "{app}\docs\user-guide.md"
 Name: "{group}\{cm:UninstallProgram,{#MyAppName}}"; Filename: "{uninstallexe}"
 Name: "{autodesktop}\ICTDiskless Console"; Filename: "{app}\ictd-console.exe"; Tasks: desktopicon
 
@@ -93,4 +96,38 @@ end;
 function GetDataDir(Param: string): string;
 begin
   Result := DataDirPage.Values[0];
+end;
+
+function PrepareToInstall(var NeedsRestart: Boolean): String;
+var
+  ResultCode: Integer;
+begin
+  Result := '';
+  Exec(ExpandConstant('{sys}\sc.exe'), 'stop ICTDiskless', '', SW_HIDE, ewWaitUntilTerminated, ResultCode);
+  Sleep(1500);
+end;
+
+procedure CurStepChanged(CurStep: TSetupStep);
+var
+  ConfigDir, ConfigPath, DataDir, EscapedDataDir, ConfigBody: string;
+begin
+  if CurStep = ssPostInstall then
+  begin
+    DataDir := RemoveBackslashUnlessRoot(GetDataDir(''));
+    ForceDirectories(DataDir);
+
+    ConfigDir := ExpandConstant('{commonappdata}\ICTDiskless');
+    ForceDirectories(ConfigDir);
+
+    ConfigPath := ConfigDir + '\config.toml';
+    if not FileExists(ConfigPath) then
+    begin
+      EscapedDataDir := DataDir;
+      StringChangeEx(EscapedDataDir, '\', '\\', True);
+      ConfigBody :=
+        '[server]' + #13#10 +
+        'data_dir = "' + EscapedDataDir + '"' + #13#10;
+      SaveStringToFile(ConfigPath, ConfigBody, False);
+    end;
+  end;
 end;

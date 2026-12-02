@@ -1,4 +1,5 @@
 /target/
+/dist/
 *.vhdx
 *.vhd
 *.wb

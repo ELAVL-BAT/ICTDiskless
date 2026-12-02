@@ -7,7 +7,7 @@ use std::process::Command;
 const RULE_NAME_UDP: &str = "ICTDiskless UDP (DHCP/PXE/TFTP)";
 const RULE_NAME_TCP: &str = "ICTDiskless TCP (HTTP/iSCSI)";
 
-/// Adds inbound Private+Domain firewall rules for `exe_path`:
+/// Adds inbound firewall rules (all profiles) for `exe_path`:
 /// - UDP 67, 69, 4011
 /// - TCP 8080, 3260
 pub fn add_firewall_rules(exe_path: &Path) -> Result<(), WinApiError> {
@@ -61,7 +61,7 @@ fn build_add_rule_args(name: &str, protocol: &str, ports: &str, exe_path: &str) 
         "action=allow".into(),
         format!("protocol={protocol}"),
         format!("localport={ports}"),
-        "profile=private,domain".into(),
+        "profile=any".into(),
         format!("program={exe_path}"),
     ]
 }
@@ -155,7 +155,7 @@ mod tests {
         );
         assert!(args.contains(&"protocol=UDP".to_string()));
         assert!(args.contains(&"localport=67,69,4011".to_string()));
-        assert!(args.contains(&"profile=private,domain".to_string()));
+        assert!(args.contains(&"profile=any".to_string()));
         assert!(args.contains(&r"program=C:\Program Files\ICTDiskless\ictd-server.exe".to_string()));
     }
 }
