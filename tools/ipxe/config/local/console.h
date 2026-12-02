@@ -1,0 +1,1 @@
+/* Custom console settings for ICTDiskless iPXE builds */

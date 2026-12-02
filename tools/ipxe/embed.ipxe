@@ -1,0 +1,14 @@
+#!ipxe
+# ICTDiskless embedded boot script. Retries forever, never drops to shell silently.
+set attempt:int32 0
+:retry
+inc attempt
+echo ICTDiskless network boot (attempt ${attempt})
+dhcp || goto fail
+isset ${proxydhcp/next-server} && set ictd ${proxydhcp/next-server} || set ictd ${next-server}
+isset ${ictd} || goto fail
+chain --autofree http://${ictd}:8080/boot.ipxe?mac=${netX/mac:hexhyp}&ip=${netX/ip}&platform=${platform}&arch=${buildarch}&uuid=${uuid}&manufacturer=${manufacturer:uristring}&product=${product:uristring}&serial=${serial:uristring} || goto fail
+:fail
+echo Boot failed. Retrying in 5 seconds... (press Ctrl+B for iPXE shell)
+sleep 5
+goto retry

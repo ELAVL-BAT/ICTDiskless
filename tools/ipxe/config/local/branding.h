@@ -1,0 +1,4 @@
+#undef PRODUCT_NAME
+#define PRODUCT_NAME "ICTDiskless"
+#undef PRODUCT_SHORT_NAME
+#define PRODUCT_SHORT_NAME "ICTD"
